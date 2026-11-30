@@ -23,7 +23,8 @@ import type { ColumnArticle } from './index';
  */
 export const bankChargeDeduction: ColumnArticle = {
   slug: 'bank-charge-deduction',
-  status: 'draft',
+  status: 'published',
+  publishedAt: '2026-11-30',
   category: 'term',
   topic: 'fico',
   cardTitle: '振込手数料の差し引きをSAPでどう処理するか',

@@ -19,7 +19,8 @@ import type { ColumnArticle } from './index';
  */
 export const postingPeriodError: ColumnArticle = {
   slug: 'posting-period-error',
-  status: 'draft',
+  status: 'published',
+  publishedAt: '2026-11-30',
   category: 'term',
   topic: 'system',
   cardTitle: '転記期間がオープンしていないエラー',
