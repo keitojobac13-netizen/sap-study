@@ -41,7 +41,11 @@ import { deloitteSap } from './deloitte-sap';
 import { kpmgSap } from './kpmg-sap';
 import { sigmaxyzSap } from './sigmaxyz-sap';
 import { fujitsuSap } from './fujitsu-sap';
+import { sapConsultantSalary } from './sap-consultant-salary';
 import { fb08FbraReversal } from './fb08-fbra-reversal';
+import { grIrBalance } from './gr-ir-balance';
+import { postingPeriodError } from './posting-period-error';
+import { bankChargeDeduction } from './bank-charge-deduction';
 
 /**
  * Standalone columns that answer one search question each — a term, a
@@ -124,7 +128,11 @@ export type ColumnArticle =
   | (ArticleBase & { status: 'published'; publishedAt: string; updatedAt?: string });
 
 const ARTICLES: ColumnArticle[] = [
+  grIrBalance,
+  postingPeriodError,
+  bankChargeDeduction,
   fb08FbraReversal,
+  sapConsultantSalary,
   sapImplementationCost,
   sapCompanyAxes,
   accentureSap,

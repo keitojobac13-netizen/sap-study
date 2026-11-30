@@ -724,6 +724,71 @@ function ImplementationCost() {
   );
 }
 
+/**
+ * Posted pay ranges side by side on one scale, with the public average as a
+ * line. The point is how wide and how overlapping the ranges are: one
+ * "average" says little about what a given person would be offered.
+ */
+function SalaryRanges() {
+  const MAX = 3000;
+  const rows: { name: string; lo: number; hi?: number; note?: string }[] = [
+    { name: 'アクセンチュア', lo: 480, hi: 2500 },
+    { name: 'アビーム', lo: 690, hi: 2500 },
+    { name: 'デロイト', lo: 700, hi: 3000 },
+    { name: 'PwC', lo: 600, hi: 2000 },
+    { name: 'KPMG', lo: 800, hi: 1500, note: 'Basisの求人' },
+    { name: 'NTTデータ', lo: 700, hi: 1800, note: '2つの求人' },
+    { name: '日立', lo: 830, hi: 1080, note: '主任クラスの求人' },
+    { name: '富士通', lo: 780, note: '下限のみ公開' },
+  ];
+  const AVG = 889;
+  const pct = (v: number) => `${(v / MAX) * 100}%`;
+  return (
+    <div className="mx-auto max-w-lg">
+      <div className="relative">
+        {/* The public average, drawn through every row. */}
+        <div
+          aria-hidden
+          className="absolute top-0 bottom-0 border-l border-dashed border-accent"
+          style={{ left: `calc(7rem + (100% - 7rem) * ${AVG / MAX})` }}
+        />
+        {rows.map((r) => (
+          <div key={r.name} className="flex items-center gap-2 py-1.5">
+            <span className="w-[6rem] shrink-0 text-right leading-tight">
+              <span className="block text-[0.76rem] font-semibold text-ink">{r.name}</span>
+              <span className="block text-[0.66rem] text-ink-soft tabular-nums">
+                {r.lo}〜{r.hi ? r.hi.toLocaleString() : ''}
+              </span>
+              {r.note && <span className="block text-[0.62rem] text-ink-mute">{r.note}</span>}
+            </span>
+            <span className="relative flex-1 h-6 ml-2" role="img" aria-label={`${r.name}：${r.lo}万円${r.hi ? `〜${r.hi}万円` : '以上'}`}>
+              <span
+                className={`absolute top-1 bottom-1 rounded-sm ${r.hi ? 'bg-ink-soft' : 'bg-gradient-to-r from-ink-soft to-transparent'}`}
+                style={{ left: pct(r.lo), width: pct((r.hi ?? MAX) - r.lo) }}
+              />
+            </span>
+          </div>
+        ))}
+      </div>
+      <div className="flex gap-2 mt-1">
+        <span className="w-[6rem] shrink-0" />
+        <span className="relative flex-1 ml-2 h-4 border-t border-rule text-[0.62rem] text-ink-mute tabular-nums">
+          {[0, 1000, 2000, 3000].map((v) => (
+            <span key={v} className="absolute top-0.5" style={{ left: pct(v), transform: v === 0 ? 'none' : v === MAX ? 'translateX(-100%)' : 'translateX(-50%)' }}>
+              {v.toLocaleString()}
+            </span>
+          ))}
+        </span>
+      </div>
+      <p className="mt-2 text-[0.72rem] text-ink-mute leading-snug text-right">単位：万円</p>
+      <p className="mt-1 flex items-center gap-2 text-[0.72rem] text-accent leading-snug">
+        <span aria-hidden className="inline-block w-5 border-t border-dashed border-accent" />
+        <Phrase text="ITコンサルタント全体の平均 889万円|（厚生労働省 job tag）" />
+      </p>
+    </div>
+  );
+}
+
 const FIGURES: Record<FigureName, () => ReactNode> = {
   'ledger-stack': LedgerStack,
   'standard-hub': StandardHub,
@@ -738,6 +803,7 @@ const FIGURES: Record<FigureName, () => ReactNode> = {
   'sales-table-flow': SalesTableFlow,
   'migration-clearing': MigrationClearing,
   'implementation-cost': ImplementationCost,
+  'salary-ranges': SalaryRanges,
 };
 
 export default function Figure({ name }: { name: FigureName }) {

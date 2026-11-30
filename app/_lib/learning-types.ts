@@ -73,7 +73,8 @@ export type FigureName =
   | 'cost-object-choice'
   | 'sales-table-flow'
   | 'migration-clearing'
-  | 'implementation-cost';
+  | 'implementation-cost'
+  | 'salary-ranges';
 
 export type Section = {
   id: string;
