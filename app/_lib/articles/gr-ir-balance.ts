@@ -25,7 +25,8 @@ import type { ColumnArticle } from './index';
  */
 export const grIrBalance: ColumnArticle = {
   slug: 'gr-ir-balance',
-  status: 'draft',
+  status: 'published',
+  publishedAt: '2026-11-30',
   category: 'term',
   topic: 'fico',
   cardTitle: 'GR/IR勘定に残高が残る原因',
