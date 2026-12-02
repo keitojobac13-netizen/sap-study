@@ -218,7 +218,7 @@ export const fiContent: Record<Language, ModuleEnrichment> = {
 
       'fi-document-types': {
         summary:
-          '伝票タイプが果たす役割と番号範囲の仕組み、そして転記キーが借貸と勘定タイプを決定する仕組みを、代表的なコードとともに解説します。',
+          'SAPの伝票タイプ（SA・KR・DR・DZなど）と転記キー（40・50・31・01など）を一覧で整理。伝票タイプが決める番号範囲と、転記キーが借方・貸方と勘定タイプを決める仕組みを解説します。',
         keywords: ['伝票タイプ', '転記キー', 'Posting Key', '番号範囲', 'SA', 'KR', 'DR'],
         body: [
           {

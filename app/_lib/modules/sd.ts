@@ -127,7 +127,7 @@ export const sd: Record<'ja' | 'en', ModuleContent> = {
       },
       {
         id: 'sales-order',
-        title: '受注処理',
+        title: '受注伝票とは（VA01の自動決定・ATPチェック・明細カテゴリ）',
         content: [
           '受注（Sales Order）はVA01で作成し、得意先マスタ・品目マスタ・価格条件から自動的にデータが引き継がれます。',
           '受注タイプ（OR：標準受注、RE：返品など）によって後続の処理フローが決まります。',

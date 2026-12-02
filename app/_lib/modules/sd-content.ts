@@ -199,7 +199,7 @@ export const sdContent: Record<Language, ModuleEnrichment> = {
 
       'sales-order': {
         summary:
-          '受注伝票が登録されるときに裏側で走る自動決定処理と、ATPチェック、明細カテゴリの役割を解説します。',
+          'SAPの受注伝票（VA01）を登録すると、価格・出荷ポイント・納期などが裏側で自動決定されます。その仕組みと、ATPチェック、明細カテゴリの役割を解説します。',
         keywords: ['受注伝票', 'VA01', 'ATPチェック', '明細カテゴリ', '納期スケジュール', '自動決定'],
         body: [
           {
