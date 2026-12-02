@@ -46,6 +46,7 @@ import { fb08FbraReversal } from './fb08-fbra-reversal';
 import { grIrBalance } from './gr-ir-balance';
 import { postingPeriodError } from './posting-period-error';
 import { bankChargeDeduction } from './bank-charge-deduction';
+import { fiscalYearChange } from './fiscal-year-change';
 
 /**
  * Standalone columns that answer one search question each — a term, a
@@ -130,6 +131,7 @@ export type ColumnArticle =
   | (ArticleBase & { status: 'published'; publishedAt: string; updatedAt?: string });
 
 const ARTICLES: ColumnArticle[] = [
+  fiscalYearChange,
   grIrBalance,
   postingPeriodError,
   bankChargeDeduction,
