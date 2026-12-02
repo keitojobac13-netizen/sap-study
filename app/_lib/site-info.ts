@@ -59,5 +59,5 @@ export const PAGE_UPDATED = {
   dictionary: '2026-11-13',
   about: '2026-09-28',
   contact: '2026-09-08',
-  privacy: '2026-09-08',
+  privacy: '2026-12-03',
 } as const;

@@ -143,7 +143,11 @@ export default function ColumnArticlePage({ article }: { article: ColumnArticle 
           <PageTerms blocks={article.body} lang="ja" />
 
           <div className="mt-12">
-            <WaitlistForm lang="ja" source={`articles/${article.slug}`} />
+            <WaitlistForm
+              lang="ja"
+              source={`${article.waitlist === 'english' ? 'english' : 'articles'}/${article.slug}`}
+              variant={article.waitlist}
+            />
           </div>
         </div>
       </main>

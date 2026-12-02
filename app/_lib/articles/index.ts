@@ -121,6 +121,8 @@ type ArticleBase = {
    * the 2023 stealth-marketing rules (景品表示法) require.
    */
   hasAffiliateLinks?: boolean;
+  /** Swaps the paid-version sign-up below the article for the English-material one. */
+  waitlist?: 'english';
 };
 
 export type ColumnArticle =

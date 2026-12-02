@@ -27,14 +27,34 @@ const COPY = {
   },
 } as const;
 
+/** Shown on columns with `waitlist: 'english'`, which exist in Japanese only. */
+const ENGLISH_MATERIAL_COPY = {
+  ...COPY.ja,
+  title: 'SAP実務英語の教材を準備しています',
+  body: 'FIとプロジェクト管理の英語を、日本語から英語にする練習カードを検討しています。公開したらメールでお知らせします。',
+  note: 'いただいたメールアドレスは、教材公開のお知らせにのみ使用します。',
+  sentBody: '教材を公開したらお知らせします。',
+};
+
 /**
  * Collects interest in the planned paid version. It shares the contact
  * form's Formspree endpoint; the subject and `type` field keep sign-ups
- * separable from enquiries, and `source` shows which module drew them.
+ * separable from enquiries, and `source` shows which module drew them. The
+ * `english` variant asks about the planned English material instead; its
+ * `source` starts with `english/`.
  */
-export default function WaitlistForm({ lang, source }: { lang: Language; source: string }) {
+export default function WaitlistForm({
+  lang,
+  source,
+  variant = 'paid',
+}: {
+  lang: Language;
+  source: string;
+  variant?: 'paid' | 'english';
+}) {
   const [state, handleSubmit] = useForm('xrevolqn');
-  const c = COPY[lang];
+  const english = variant === 'english';
+  const c = english ? ENGLISH_MATERIAL_COPY : COPY[lang];
 
   return (
     <section className="border border-rule rounded px-5 py-6 sm:px-6">
@@ -52,7 +72,7 @@ export default function WaitlistForm({ lang, source }: { lang: Language; source:
           <p className="text-[0.85rem] text-ink-soft leading-[1.9] mb-4">{c.body}</p>
 
           <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2">
-            <input type="hidden" name="_subject" value={`有料版お知らせ登録 (${lang})`} />
+            <input type="hidden" name="_subject" value={english ? '英語教材お知らせ登録' : `有料版お知らせ登録 (${lang})`} />
             <input type="hidden" name="type" value="waitlist" />
             <input type="hidden" name="lang" value={lang} />
             <input type="hidden" name="source" value={source} />
@@ -65,7 +85,7 @@ export default function WaitlistForm({ lang, source }: { lang: Language; source:
               required
               autoComplete="email"
               placeholder="example@email.com"
-              className="flex-1 min-w-0 px-3.5 h-11 text-[0.88rem] border border-rule rounded focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent bg-paper text-ink placeholder:text-ink-mute"
+              className="sm:flex-1 min-w-0 px-3.5 h-11 text-[0.88rem] border border-rule rounded focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent bg-paper text-ink placeholder:text-ink-mute"
             />
             <button
               type="submit"

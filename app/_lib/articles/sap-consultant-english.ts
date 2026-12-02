@@ -23,6 +23,7 @@ export const sapConsultantEnglish: ColumnArticle = {
     'キャリア',
   ],
   hasAffiliateLinks: true,
+  waitlist: 'english',
   related: [
     { label: 'SAPコンサルと社内SEの違い', href: '/articles/consultant-vs-inhouse-se' },
     { label: 'SAPフリーランスの単価と働き方', href: '/articles/sap-freelance-rates' },
