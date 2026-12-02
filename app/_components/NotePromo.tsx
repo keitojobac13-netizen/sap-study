@@ -4,7 +4,7 @@ import Icon from './Icon';
  * The paid note with the FI requirements-hearing questions. Empty until the
  * note is posted, so nothing renders and no link can point at a missing page.
  */
-export const FI_HEARING_NOTE_URL: string | null = null;
+export const FI_HEARING_NOTE_URL: string | null = 'https://note.com/sapstudy/n/nfc0553af681d';
 
 /**
  * A box under the Japanese FI sections that points to the paid note. The
