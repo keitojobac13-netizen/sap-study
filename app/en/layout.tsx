@@ -30,7 +30,10 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     images: OG_IMAGES,
   },
-  robots: { index: true, follow: true },
+  // The English pages stay readable but out of search results (2026-12-02):
+  // they drew almost no search traffic, and a third of the site being
+  // unread translations counted against it in AdSense review.
+  robots: { index: false, follow: true },
 };
 
 export default function EnRootLayout({ children }: { children: React.ReactNode }) {

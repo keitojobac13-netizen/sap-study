@@ -30,8 +30,8 @@ type Entry = {
 const newest = (dates: string[]) => dates.reduce((a, b) => (a > b ? a : b));
 
 /**
- * Each entry is emitted once per language with hreflang alternates pointing
- * at its counterpart, rather than as two unrelated URLs.
+ * Japanese only: the English pages are noindex, so listing them would only
+ * send crawlers to URLs that are kept out of search.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const articles = publishedArticles();
@@ -83,21 +83,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const localized = entries.flatMap(({ path, updated, priority, changeFrequency }) =>
-    (['ja', 'en'] as const).map((lang) => ({
-      url: `${BASE_URL}${path(lang)}`,
-      lastModified: new Date(updated),
-      changeFrequency,
-      priority,
-      alternates: {
-        languages: {
-          ja: `${BASE_URL}${path('ja')}`,
-          en: `${BASE_URL}${path('en')}`,
-          'x-default': `${BASE_URL}${path('ja')}`,
-        },
-      },
-    }))
-  );
+  const localized: MetadataRoute.Sitemap = entries.map(({ path, updated, priority, changeFrequency }) => ({
+    url: `${BASE_URL}${path('ja')}`,
+    lastModified: new Date(updated),
+    changeFrequency,
+    priority,
+  }));
 
   return [...localized, ...columns, ...terms];
 }

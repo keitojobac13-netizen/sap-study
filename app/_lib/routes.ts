@@ -65,14 +65,11 @@ export function articlePath(slug: string) {
 
 export const OTHER_LANG: Record<Language, Language> = { ja: 'en', en: 'ja' };
 
-/** canonical + hreflang metadata for a path that exists in both languages. */
+/**
+ * canonical metadata for a path that exists in both languages. No hreflang:
+ * the English pages are noindex, and hreflang must not point at pages kept
+ * out of search.
+ */
 export function alternatesFor(lang: Language, pathFor: (l: Language) => string) {
-  return {
-    canonical: `${BASE_URL}${pathFor(lang)}`,
-    languages: {
-      ja: `${BASE_URL}${pathFor('ja')}`,
-      en: `${BASE_URL}${pathFor('en')}`,
-      'x-default': `${BASE_URL}${pathFor('ja')}`,
-    },
-  };
+  return { canonical: `${BASE_URL}${pathFor(lang)}` };
 }
