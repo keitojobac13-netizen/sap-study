@@ -8,6 +8,7 @@ import WaitlistForm from './WaitlistForm';
 import Icon from './Icon';
 import PageTerms from './PageTerms';
 import ReadNext from './ReadNext';
+import NotePromo from './NotePromo';
 import { translations, type Language, type ModuleKey } from '../_lib/i18n';
 import { getSection, sectionUpdated } from '../_lib/modules';
 import type { GlossaryModule } from '../_lib/glossary';
@@ -179,6 +180,9 @@ export default function SectionArticle({ moduleKey, sectionId, lang }: {
                 sectionId={sectionId}
               />
             </div>
+
+            {/* The paid note with the FI hearing questions. */}
+            {lang === 'ja' && moduleKey === 'fi' && <NotePromo sectionId={sectionId} />}
 
             {/* Columns are Japanese only. Without this, the most-visited pages
                 had no way on to the columns and the career pages. */}
