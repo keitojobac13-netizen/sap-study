@@ -6,10 +6,10 @@ export const documentDatePostingDate: ColumnArticle = {
   publishedAt: '2026-09-17',
   category: 'compare',
   topic: 'fico',
-  title: '転記日付とは？伝票日付・入力日付との違いとSAPでの使い分けをわかりやすく解説',
-  cardTitle: '転記日付と伝票日付の違い',
+  title: '転記日付・伝票日付とは？違いと使い分け（Posting Date／Document Date）',
+  cardTitle: '転記日付・伝票日付とは？違いと使い分け',
   summary:
-    '転記日付とは会計帳簿に載せる日付、伝票日付とは請求書など元の書類の日付です。入力日付を含めた3つの違い、どの日付が何に影響するか、「転記済み」の意味まで解説します。',
+    '転記日付（Posting Date）とは会計帳簿に載せる日付、伝票日付（Document Date）とは請求書など元の書類の日付です。入力日付を含めた3つの違い、期ズレが起きる理由、「転記済み」の意味まで解説します。',
   keywords: ['転記日付', '伝票日付', '入力日付', '転記日', 'Posting Date', 'Document Date', '転記済み'],
   related: [
     { label: '仕訳伝票の入力', href: '/fi/fi-journal' },
