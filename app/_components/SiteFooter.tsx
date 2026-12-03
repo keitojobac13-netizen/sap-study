@@ -4,6 +4,7 @@ import { MODULE_KEYS } from '../_lib/modules';
 import { visibleArticles } from '../_lib/articles';
 import {
   articlesPath,
+  careerPath,
   modulePath,
   dictionaryPath,
   aboutPath,
@@ -79,7 +80,10 @@ export default function SiteFooter({ lang }: { lang: Language }) {
               {[
                 { label: l.dictionary, href: dictionaryPath(lang) },
                 ...(lang === 'ja' && visibleArticles().length > 0
-                  ? [{ label: 'コラム', href: articlesPath() }]
+                  ? [
+                      { label: 'コラム', href: articlesPath() },
+                      { label: 'キャリア', href: careerPath() },
+                    ]
                   : []),
                 { label: l.about, href: aboutPath(lang) },
                 { label: l.contact, href: contactPath(lang) },

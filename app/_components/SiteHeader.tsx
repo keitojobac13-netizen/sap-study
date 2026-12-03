@@ -5,6 +5,7 @@ import { visibleArticles } from '../_lib/articles';
 import {
   homePath,
   articlesPath,
+  careerPath,
   dictionaryPath,
   searchPath,
   aboutPath,
@@ -52,7 +53,10 @@ export default function SiteHeader({ lang, switchPath }: {
     { label: t.nav.dictionary, href: dictionaryPath(lang) },
     // Columns are Japanese only, and hidden until one is published.
     ...(lang === 'ja' && visibleArticles().length > 0
-      ? [{ label: 'コラム', href: articlesPath() }]
+      ? [
+          { label: 'コラム', href: articlesPath() },
+          { label: 'キャリア', href: careerPath() },
+        ]
       : []),
     { label: l.about, href: aboutPath(lang) },
     { label: l.contact, href: contactPath(lang) },

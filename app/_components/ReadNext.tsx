@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Icon from './Icon';
 import { cardTitle, getArticle, popularArticles, type ColumnArticle } from '../_lib/articles';
-import { articlePath, articlesPath } from '../_lib/routes';
+import { articlePath, careerPath } from '../_lib/routes';
 
 /** The career columns that lead to the rest. Listing all 20+ buried the box. */
 const CAREER_ENTRY_SLUGS = [
@@ -79,10 +79,10 @@ export default function ReadNext({
             ))}
           </ul>
           <Link
-            href={`${articlesPath()}#career`}
+            href={careerPath()}
             className="mt-4 inline-flex items-center gap-1.5 text-[0.82rem] font-semibold text-accent hover:gap-2.5 transition-all"
           >
-            キャリアの記事をすべて見る
+            SAPのキャリアガイドを見る
             <Icon name="arrow-right" className="w-3.5 h-3.5" />
           </Link>
         </nav>

@@ -63,6 +63,11 @@ export function articlePath(slug: string) {
   return `/articles/${slug}`;
 }
 
+/** The career hub, Japanese only like the columns it lists. */
+export function careerPath() {
+  return '/career';
+}
+
 export const OTHER_LANG: Record<Language, Language> = { ja: 'en', en: 'ja' };
 
 /**

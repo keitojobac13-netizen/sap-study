@@ -11,7 +11,7 @@ import {
   visibleArticles,
   type ColumnArticle,
 } from '../_lib/articles';
-import { homePath, articlePath } from '../_lib/routes';
+import { homePath, articlePath, careerPath } from '../_lib/routes';
 
 export default function ColumnIndexPage() {
   const articles = visibleArticles();
@@ -90,6 +90,11 @@ export default function ColumnIndexPage() {
                 <span className="shrink-0 text-[0.75rem] text-ink-mute">{s.articles.length}本</span>
               </div>
               <p className="mt-2 text-[0.85rem] text-ink-mute leading-[1.8]">{s.lead}</p>
+              {s.id === 'career' && (
+                <Link href={careerPath()} className="mt-2 inline-block text-[0.85rem] font-semibold text-accent hover:underline">
+                  状況別に読むなら「SAPのキャリアガイド」へ
+                </Link>
+              )}
               <ul className="mt-4 grid grid-cols-1 gap-3">
                 {s.articles.map((a) => (
                   <li key={a.slug} className="flex">

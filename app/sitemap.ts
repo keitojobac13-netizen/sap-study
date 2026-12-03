@@ -15,6 +15,7 @@ import {
   privacyPath,
   articlesPath,
   articlePath,
+  careerPath,
   termPath,
 } from './_lib/routes';
 
@@ -66,6 +67,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'monthly',
     priority: 0.7,
   }));
+  const careerDates = articles.filter((a) => a.category === 'career' || a.topic === 'companies').map((a) => a.updatedAt ?? a.publishedAt);
+  if (careerDates.length > 0) {
+    columns.unshift({
+      url: `${BASE_URL}${careerPath()}`,
+      lastModified: new Date(newest(careerDates)),
+      changeFrequency: 'weekly',
+      priority: 0.7,
+    });
+  }
   if (columns.length > 0) {
     columns.unshift({
       url: `${BASE_URL}${articlesPath()}`,
