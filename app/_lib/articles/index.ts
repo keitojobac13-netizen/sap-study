@@ -48,6 +48,7 @@ import { postingPeriodError } from './posting-period-error';
 import { bankChargeDeduction } from './bank-charge-deduction';
 import { fiscalYearChange } from './fiscal-year-change';
 import { sapAccountingEnglish } from './sap-accounting-english';
+import { sapConsultantHard } from './sap-consultant-hard';
 
 /**
  * Standalone columns that answer one search question each — a term, a
@@ -132,6 +133,7 @@ export type ColumnArticle =
   | (ArticleBase & { status: 'published'; publishedAt: string; updatedAt?: string });
 
 const ARTICLES: ColumnArticle[] = [
+  sapConsultantHard,
   sapAccountingEnglish,
   fiscalYearChange,
   grIrBalance,
