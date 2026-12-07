@@ -23,6 +23,39 @@ const COLUMNS_LABEL = {
   lead: '実務でつまずきやすい点や、似た機能の使い分けを1テーマずつ掘り下げています。',
 } as const;
 
+/**
+ * Main tables per module, for readers searching "SAP MM テーブル" and the
+ * like. Only modules the table-flow column covers, so every name here is
+ * explained one click away. Japanese only, like the columns.
+ */
+const MAIN_TABLES: Partial<Record<ModuleKey, { tables: string; what: string }[]>> = {
+  fi: [
+    { tables: 'BKPF', what: '会計伝票のヘッダ（伝票番号・転記日付・伝票タイプ）' },
+    { tables: 'BSEG', what: '会計伝票の明細（勘定・金額）' },
+    { tables: 'ACDOCA', what: 'S/4HANAの仕訳明細。FIとCOの明細が1つに集まる' },
+  ],
+  sd: [
+    { tables: 'VBAK・VBAP', what: '受注伝票のヘッダと明細' },
+    { tables: 'LIKP・LIPS', what: '出荷伝票のヘッダと明細' },
+    { tables: 'VBRK・VBRP', what: '請求伝票のヘッダと明細' },
+    { tables: 'VBFA', what: '伝票フロー（前後の伝票のつながり）' },
+  ],
+  mm: [
+    { tables: 'EKKO・EKPO', what: '購買発注のヘッダと明細' },
+    { tables: 'MATDOC', what: 'S/4HANAの入出庫の記録（品目伝票）' },
+    { tables: 'EKBE', what: '発注履歴（入庫・請求書照合の実績）' },
+    { tables: 'RBKP・RSEG', what: '請求書照合の伝票のヘッダと明細' },
+  ],
+};
+
+const TABLES_LABEL = {
+  title: '主なテーブル',
+  lead: 'SE16N（テーブルの中身を表示するTコード）などでデータを確認するときに、まず見るテーブルです。',
+  more: 'テーブル同士のつながりを業務の流れで見る',
+  tableHead: 'テーブル',
+  whatHead: '中身',
+} as const;
+
 const LABELS = {
   ja: {
     sections: 'セクション一覧',
@@ -67,6 +100,7 @@ export default function ModuleHub({ moduleKey, lang }: {
   const otherModules = (Object.keys(t.modules.items) as ModuleKey[]).filter((k) => k !== moduleKey);
   // Columns are Japanese only, so the English hub lists none.
   const columns = lang === 'ja' ? moduleArticles(moduleKey) : [];
+  const tables = lang === 'ja' ? MAIN_TABLES[moduleKey] : undefined;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -176,6 +210,41 @@ export default function ModuleHub({ moduleKey, lang }: {
             ))}
           </ol>
         </section>
+
+        {/* ─── Main tables, linking to the table-flow column ─── */}
+        {tables && (
+          <section id="main-tables" className="border-t border-rule scroll-mt-16">
+            <div className="max-w-[52rem] mx-auto px-5 sm:px-8 py-12">
+              <h2 className="text-[1.1rem] font-bold text-ink tracking-tight">
+                SAP {moduleKey.toUpperCase()}の{TABLES_LABEL.title}
+              </h2>
+              <p className="text-[0.85rem] text-ink-mute mt-2 mb-6">{TABLES_LABEL.lead}</p>
+              <table className="w-full text-[0.85rem] border-t border-rule">
+                <thead>
+                  <tr className="border-b border-rule text-left text-ink-mute">
+                    <th scope="col" className="py-2 pr-4 font-semibold whitespace-nowrap">{TABLES_LABEL.tableHead}</th>
+                    <th scope="col" className="py-2 font-semibold">{TABLES_LABEL.whatHead}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {tables.map((row) => (
+                    <tr key={row.tables} className="border-b border-rule align-top">
+                      <td className="py-3 pr-4 font-mono text-ink whitespace-nowrap">{row.tables}</td>
+                      <td className="py-3 text-ink-soft leading-[1.8]">{row.what}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <Link
+                href={articlePath('s4hana-table-flow')}
+                className="inline-flex items-center gap-1.5 mt-5 text-[0.85rem] font-semibold text-accent hover:underline"
+              >
+                {TABLES_LABEL.more}
+                <Icon name="arrow-right" className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </section>
+        )}
 
         {/* ─── Columns: the practical articles, linked back from the hub ─── */}
         {columns.length > 0 && (

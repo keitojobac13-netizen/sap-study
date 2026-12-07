@@ -4,7 +4,7 @@ export const basis: Record<'ja' | 'en', ModuleContent> = {
   ja: {
     id: 'basis',
     title: 'Basis（システム管理）',
-    description: 'SAPシステムの管理・運用の基礎を学びます',
+    description: 'SAP Basisとは、業務モジュールが動く土台のシステムを構築・運用する技術領域です。システム構成とクライアント、ユーザーと権限、トランスポート、ジョブ・監視・性能管理・セキュリティまで解説します。',
     sections: [
       {
         id: 'basis-overview',

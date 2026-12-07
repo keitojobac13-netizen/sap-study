@@ -20,7 +20,7 @@ const NOTE_STYLES: Record<string, { rule: string; icon: IconName; tint: string }
  * runs wide.
  */
 function isShortCode(cell: string): boolean {
-  return cell.length <= 14 && /^[A-Za-z0-9/._()-]+$/.test(cell);
+  return cell.length <= 14 && /^[A-Za-z0-9/._()〜・-]+$/.test(cell);
 }
 
 /**

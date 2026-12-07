@@ -106,7 +106,7 @@ export const coContent: Record<Language, ModuleEnrichment> = {
       'co-cost-center': {
         summary:
           '原価センタ（原価センター、Cost Center）とは、部門ごとに費用を集めて管理するCOの単位です。役割と標準階層の考え方、部門間で原価をやり取りする配賦と分配の違いを解説します。',
-        keywords: ['原価センタ', 'Cost Center', '標準階層', '配賦', '分配', 'KS01', 'KSU5'],
+        keywords: ['原価センタ', 'Cost Center', '標準階層', '配賦', '分配', 'KS01', 'KSU5', 'KSH1', 'KSB1', 'CSKS', '原価センタ テーブル'],
         body: [
           {
             type: 'p',
@@ -206,13 +206,42 @@ export const coContent: Record<Language, ModuleEnrichment> = {
             type: 'p',
             text: '統計キー数値は、KB31Nで期間ごとに入力します。従業員数のように毎期あまり変わらない数値は、固定値として登録し自動的に繰り越すこともできます。',
           },
+          { type: 'h', text: '原価センタのTコードとテーブル' },
+          {
+            type: 'p',
+            text: 'マスタの保守と実績の確認でよく使うものをまとめます。テーブルは、SE16N（テーブルの中身を表示するTコード）などでデータを直接確認するときに使います。',
+          },
+          {
+            type: 'table',
+            caption: '原価センタでよく使うTコード',
+            headers: ['Tコード', '用途'],
+            rows: [
+              ['KS01〜03', '原価センタマスタの作成・変更・照会'],
+              ['OKEON', '標準階層の保守'],
+              ['KSH1〜3', '原価センタグループの作成・変更・照会'],
+              ['KSB1', '実績明細の照会'],
+              ['S_ALR_87013611', '原価センタ別の計画・実績・差異のレポート'],
+              ['KSV5・KSU5', '分配・配賦の実行'],
+            ],
+          },
+          {
+            type: 'table',
+            caption: '原価センタの主なテーブル',
+            headers: ['テーブル', '中身'],
+            rows: [
+              ['CSKS', '原価センタマスタ（責任者・会社コード・利益センタなど）'],
+              ['CSKT', '原価センタの名称（言語ごとのテキスト）'],
+              ['SETHEADER・SETNODE', '標準階層と原価センタグループの構造'],
+              ['ACDOCA', 'S/4HANAの仕訳明細。原価センタの実績もここに入る（ECCではCOEP）'],
+            ],
+          },
         ],
       },
 
       'co-profit-center': {
         summary:
           '利益センタ（利益センター、Profit Center）とは、事業部や製品ラインごとに損益を見るためのCOの単位です。原価センタとの違い、伝票への割当、S/4HANAでの位置づけまでを解説します。',
-        keywords: ['利益センタ', 'Profit Center', 'EC-PCA', 'セグメント', '内部振替価格'],
+        keywords: ['利益センタ', 'Profit Center', 'EC-PCA', 'セグメント', '内部振替価格', 'KE51', 'KE5Z', 'CEPC', '利益センタ テーブル'],
         body: [
           {
             type: 'p',
@@ -292,6 +321,29 @@ export const coContent: Record<Language, ModuleEnrichment> = {
             variant: 'info',
             title: 'セグメントとの関係',
             text: 'IFRS第8号などが求めるセグメント報告に対応するため、SAPにはセグメントという属性もあります。セグメントは通常、利益センタマスタに設定した値から自動的に導出されます。利益センタが社内管理の単位、セグメントが外部報告の単位、という役割分担で理解しておくとよいでしょう。',
+          },
+          { type: 'h', text: '利益センタのTコードとテーブル' },
+          {
+            type: 'table',
+            caption: '利益センタでよく使うTコード',
+            headers: ['Tコード', '用途'],
+            rows: [
+              ['KE51〜53', '利益センタマスタの作成・変更・照会'],
+              ['KCH5N', '標準階層の保守'],
+              ['KCH1〜3', '利益センタグループの作成・変更・照会'],
+              ['KE5Z', '実績明細の照会'],
+            ],
+          },
+          {
+            type: 'table',
+            caption: '利益センタの主なテーブル',
+            headers: ['テーブル', '中身'],
+            rows: [
+              ['CEPC', '利益センタマスタ（責任者・セグメントなど）'],
+              ['CEPCT', '利益センタの名称（言語ごとのテキスト）'],
+              ['ACDOCA', 'S/4HANAの仕訳明細。各行が利益センタを持つ'],
+              ['GLPCA', 'ECCの利益センタ会計（EC-PCA）の実績明細。S/4HANAでは通常ACDOCAを見る'],
+            ],
           },
         ],
       },

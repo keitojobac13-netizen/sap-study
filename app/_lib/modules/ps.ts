@@ -4,7 +4,7 @@ export const ps: Record<'ja' | 'en', ModuleContent> = {
   ja: {
     id: 'ps',
     title: 'プロジェクト管理（PS）',
-    description: 'SAPにおけるプロジェクトの計画・実行・決算を学びます',
+    description: 'SAP PS（プロジェクト管理）とは、建設工事や研究開発など始まりと終わりのある活動を、原価・日程・進捗で管理するモジュールです。WBS・ネットワーク・計画と予算・実績集計・決済まで解説します。',
     sections: [
       {
         id: 'ps-overview',

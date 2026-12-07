@@ -4,7 +4,7 @@ export const sd: Record<'ja' | 'en', ModuleContent> = {
   ja: {
     id: 'sd',
     title: 'SD（販売管理）',
-    description: '受注から請求までの販売プロセスを学習します。',
+    description: 'SAP SD（販売管理）とは、受注・出荷・請求の販売プロセスを伝票のつながりで扱うモジュールです。組織構造とマスタ、受注から請求までの流れ、価格設定・与信管理・返品・月次処理まで解説します。',
     sections: [
       {
         id: 'sd-overview',

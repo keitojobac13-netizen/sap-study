@@ -4,7 +4,7 @@ export const pp: Record<'ja' | 'en', ModuleContent> = {
   ja: {
     id: 'pp',
     title: 'PP（生産管理）',
-    description: '生産計画から製造確認までの生産管理プロセスを学習します。',
+    description: 'SAP PP（生産管理）とは、何をいつどれだけ作るかを計画し、製造の実行と実績を記録するモジュールです。部品表・作業手順、需要管理・MRP、製造指図の発行と確認、能力計画まで解説します。',
     sections: [
       {
         id: 'pp-overview',

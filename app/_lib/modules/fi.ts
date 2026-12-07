@@ -4,7 +4,7 @@ export const fi: Record<'ja' | 'en', ModuleContent> = {
   ja: {
     id: 'fi',
     title: '財務会計（FI）',
-    description: 'SAPにおける財務会計の基礎を学びます',
+    description: 'SAP FI（財務会計）とは、取引を仕訳として記録し、貸借対照表・損益計算書などの財務諸表を作るモジュールです。会社コード・勘定科目・伝票の仕組みから、買掛金・売掛金・固定資産、決算・外貨評価まで解説します。',
     sections: [
       {
         id: 'fi-overview',

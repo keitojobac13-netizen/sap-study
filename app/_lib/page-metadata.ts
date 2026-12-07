@@ -86,7 +86,7 @@ export function buildModuleMetadata(mod: ModuleContent, lang: Language): Metadat
   const total = mod.sections.reduce((n, s) => n + s.quizzes.length, 0);
   const suffix =
     lang === 'ja'
-      ? `全${mod.sections.length}セクション・${total}問の確認問題で体系的に学べます。`
+      ? `確認問題${total}問つき。`
       : `${mod.sections.length} sections and ${total} practice questions.`;
   // Some module descriptions lack a closing stop; add one so the appended
   // sentence does not run on ("学びます全10セクション").

@@ -4,7 +4,7 @@ export const mm: Record<'ja' | 'en', ModuleContent> = {
   ja: {
     id: 'mm',
     title: 'MM（資材管理）',
-    description: '購買から在庫管理までの資材管理プロセスを学習します。',
+    description: 'SAP MM（資材管理）とは、モノを購買・入庫・保管・払出しする流れを扱うモジュールです。品目マスタ・仕入先マスタ、購買依頼から発注・入庫・請求書照合まで、在庫評価・移動タイプ・棚卸を解説します。',
     sections: [
       {
         id: 'mm-overview',

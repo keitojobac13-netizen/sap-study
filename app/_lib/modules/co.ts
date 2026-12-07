@@ -4,7 +4,7 @@ export const co: Record<'ja' | 'en', ModuleContent> = {
   ja: {
     id: 'co',
     title: '管理会計（CO）',
-    description: 'SAPにおける管理会計の基礎を学びます',
+    description: 'SAP CO（管理会計）とは、原価センタや指図で「どこにいくらかかったか」を捉え、社内の意思決定に使う数字を作るモジュールです。原価センタ・利益センタ・内部指図、製品原価計算、収益性分析まで解説します。',
     sections: [
       {
         id: 'co-overview',

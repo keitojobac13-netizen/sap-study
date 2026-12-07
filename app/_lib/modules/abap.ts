@@ -4,7 +4,7 @@ export const abap: Record<'ja' | 'en', ModuleContent> = {
   ja: {
     id: 'abap',
     title: 'ABAP開発',
-    description: 'SAPの標準開発言語ABAPの基礎を学びます',
+    description: 'SAP ABAPとは、SAPの業務アプリケーションを作るためのプログラミング言語です。SAP標準の機能もアドオンもABAPで書かれています。開発環境・データ型、内部テーブル・Open SQL、ALV・デバッグまで解説します。',
     sections: [
       {
         id: 'abap-overview',
