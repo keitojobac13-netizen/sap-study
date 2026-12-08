@@ -49,6 +49,7 @@ import { bankChargeDeduction } from './bank-charge-deduction';
 import { fiscalYearChange } from './fiscal-year-change';
 import { sapAccountingEnglish } from './sap-accounting-english';
 import { sapConsultantHard } from './sap-consultant-hard';
+import { sapConsultantCareerPath } from './sap-consultant-career-path';
 
 /**
  * Standalone columns that answer one search question each — a term, a
@@ -134,6 +135,7 @@ export type ColumnArticle =
 
 const ARTICLES: ColumnArticle[] = [
   sapConsultantHard,
+  sapConsultantCareerPath,
   sapAccountingEnglish,
   fiscalYearChange,
   grIrBalance,
