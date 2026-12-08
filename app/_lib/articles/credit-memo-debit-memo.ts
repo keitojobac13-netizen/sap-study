@@ -6,11 +6,11 @@ export const creditMemoDebitMemo: ColumnArticle = {
   publishedAt: '2026-09-17',
   category: 'compare',
   topic: 'fico',
-  title: 'クレジットメモとデビットメモの違いとは？意味・仕訳・SAPでの処理をわかりやすく解説',
-  cardTitle: 'クレジットメモとデビットメモの違い',
+  title: 'クレジットメモとデビットメモの違い（Credit Note／Debit Note）｜意味・仕訳・SAPでの処理',
+  cardTitle: 'クレジットメモとデビットメモの違い（Credit Note／Debit Note）',
   summary:
-    'クレジットメモとは請求額を減らす書類、デビットメモとは追加で請求する書類です。意味の違いと仕訳、SAPの販売（SD）・購買（MM）・会計（FI）での処理方法、取消との違いを解説します。',
-  keywords: ['クレジットメモ', 'デビットメモ', 'Credit Memo', 'Debit Memo', 'クレジットメモ依頼', 'G2', 'L2'],
+    'クレジットメモ（Credit Memo／Credit Note、クレメモ）とは請求額を減らす書類、デビットメモ（Debit Memo／Debit Note、デビメモ）とは追加で請求する書類です。意味の違いと仕訳、SAPの販売（SD）・購買（MM）・会計（FI）での処理方法、取消との違いを解説します。',
+  keywords: ['クレジットメモ', 'デビットメモ', 'Credit Memo', 'Debit Memo', 'Credit Note', 'Debit Note', 'クレメモ', 'デビメモ', 'クレジットメモ依頼', 'G2', 'L2'],
   related: [
     { label: '返品とクレジットメモ', href: '/sd/returns-credit' },
     { label: '出荷と請求', href: '/sd/shipping-billing' },
