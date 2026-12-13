@@ -51,6 +51,7 @@ import { sapAccountingEnglish } from './sap-accounting-english';
 import { sapConsultantHard } from './sap-consultant-hard';
 import { sapConsultantCareerPath } from './sap-consultant-career-path';
 import { sapConsultantFuture } from './sap-consultant-future';
+import { fxValuationReset } from './fx-valuation-reset';
 
 /**
  * Standalone columns that answer one search question each — a term, a
@@ -138,6 +139,7 @@ const ARTICLES: ColumnArticle[] = [
   sapConsultantHard,
   sapConsultantCareerPath,
   sapConsultantFuture,
+  fxValuationReset,
   sapAccountingEnglish,
   fiscalYearChange,
   grIrBalance,
